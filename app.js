@@ -104,9 +104,20 @@
     window.setTimeout(() => URL.revokeObjectURL(blobUrl), 15000);
   }
 
-  async function downloadItem(item, statusEl = null) {
+  const DOWNLOAD_ICON_SVG =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+
+  function setDownloadButtonLabel(btn, label, withIcon = true) {
+    btn.innerHTML = withIcon ? `${DOWNLOAD_ICON_SVG}<span></span>` : '<span></span>';
+    btn.querySelector('span').textContent = label;
+  }
+
+  async function downloadItem(item, { statusEl = null, buttonEl = null, defaultLabel = '' } = {}) {
     if (statusEl) {
       statusEl.textContent = `Lade ${item.filename} herunter…`;
+    }
+    if (buttonEl) {
+      setDownloadButtonLabel(buttonEl, 'Wird geladen…', false);
     }
     try {
       const response = await fetch(item.path, { cache: 'no-store' });
@@ -119,9 +130,16 @@
       if (statusEl) {
         statusEl.textContent = `Download für „${item.filename}“ wurde gestartet. Falls dein Browser den Download blockiert, tippe unten auf „Jetzt herunterladen“.`;
       }
+      if (buttonEl && defaultLabel) {
+        setDownloadButtonLabel(buttonEl, 'Heruntergeladen ✓', false);
+        window.setTimeout(() => setDownloadButtonLabel(buttonEl, defaultLabel, true), 2000);
+      }
     } catch (err) {
       if (statusEl) {
         statusEl.textContent = `Automatischer Download fehlgeschlagen (${err.message}). Nutze bitte „Rohdatei öffnen“.`;
+      }
+      if (buttonEl && defaultLabel) {
+        setDownloadButtonLabel(buttonEl, defaultLabel, true);
       }
       window.open(item.path, '_blank', 'noopener,noreferrer');
     }
@@ -195,10 +213,16 @@
     els.directTitle.textContent = item.title;
     els.directPath.textContent = `${item.path} · ${formatBytes(item.sizeBytes)}`;
     els.directDescription.textContent = item.description;
-    els.directDownloadBtn.textContent = `${item.filename} jetzt herunterladen`;
+    const directLabel = `${item.filename} jetzt herunterladen`;
+    setDownloadButtonLabel(els.directDownloadBtn, directLabel, true);
     els.directRawLink.href = item.path;
 
-    els.directDownloadBtn.onclick = () => downloadItem(item, els.directStatus);
+    els.directDownloadBtn.onclick = () =>
+      downloadItem(item, {
+        statusEl: els.directStatus,
+        buttonEl: els.directDownloadBtn,
+        defaultLabel: directLabel,
+      });
 
     if (item.isText) {
       els.directCopyBtn.classList.remove('hidden');
@@ -211,7 +235,7 @@
       els.directPreviewBtn.classList.add('hidden');
     }
 
-    downloadItem(item, els.directStatus);
+    downloadItem(item, { statusEl: els.directStatus });
   }
 
   function getFilteredItems() {
@@ -323,11 +347,16 @@
     const actions = document.createElement('div');
     actions.className = 'card-actions';
 
-    const dlBtn = document.createElement('button');
-    dlBtn.type = 'button';
+    const dlLabel = `${item.filename} herunterladen`;
+    const dlBtn = document.createElement('a');
+    dlBtn.href = item.path;
+    dlBtn.download = item.filename;
     dlBtn.className = 'btn btn-primary';
-    dlBtn.textContent = `${item.filename} herunterladen`;
-    dlBtn.addEventListener('click', () => downloadItem(item));
+    setDownloadButtonLabel(dlBtn, dlLabel, true);
+    dlBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      downloadItem(item, { buttonEl: dlBtn, defaultLabel: dlLabel });
+    });
     actions.appendChild(dlBtn);
 
     if (item.isText) {

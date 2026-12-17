@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-17T09:52:29+00:00",
+  "generatedAt": "2026-12-17T09:54:16+00:00",
   "site": {
     "title": "Universal KI Voice API — QR Downloads",
-    "subtitle": "QR-Code scannen oder Datei direkt herunterladen. Neue Dateien im Ordner files/ werden automatisch gelistet.",
+    "subtitle": "Am Computer direkt per Button herunterladen oder mit dem Smartphone den QR-Code scannen. Neue Dateien im Ordner files/ werden automatisch gelistet.",
     "repoUrl": "https://github.com/perazapedr/universal-ki-voice-api"
   },
   "items": [
