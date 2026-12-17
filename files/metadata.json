@@ -8,7 +8,7 @@
     "ki-voice-api": {
       "title": "KI-Sprachmodus Universal-Skill (SKILL.md)",
       "category": "Agent Skill",
-      "tags": ["OpenAI Realtime", "Gemini Live", "WebAudio", "Cross-Browser"],
+      "tags": ["OpenAI Realtime", "Google Gemini Live", "Dual-API-Key", "WebAudio", "Cross-Browser"],
       "order": 1
     }
   }

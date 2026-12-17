@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T09:54:16+00:00",
+  "generatedAt": "2026-12-17T11:52:37+00:00",
   "site": {
     "title": "Universal KI Voice API — QR Downloads",
     "subtitle": "Am Computer direkt per Button herunterladen oder mit dem Smartphone den QR-Code scannen. Neue Dateien im Ordner files/ werden automatisch gelistet.",
@@ -13,15 +13,16 @@
       "relPath": "ki-voice-api/SKILL.md",
       "path": "files/ki-voice-api/SKILL.md",
       "ext": "md",
-      "sizeBytes": 10274,
+      "sizeBytes": 17268,
       "isText": true,
       "title": "KI-Sprachmodus Universal-Skill (SKILL.md)",
       "name": "ki-voice-api",
-      "description": "Richtet eine stabile, browserübergreifende Echtzeit-Sprach-API-Anbindung (OpenAI Realtime oder Gemini Live für Chrome, Safari, Edge und Firefox) ein. Ermittelt verfügbare Modelle dynamisch, empfiehlt zuerst die Mittelklasse und vermeidet typische Audio-, Mikrofon- und WebSocket-Bugs.",
+      "description": "Richtet eine stabile, browserübergreifende Echtzeit-Sprach-API-Anbindung mit Dual-Provider-Unterstützung ein: Nutzer können sowohl einen OpenAI-API-Schlüssel (OpenAI Realtime) als auch einen Google-API-Schlüssel (Gemini Live) eingeben und zwischen beiden Anbietern wechseln. Ermittelt verfügbare Modelle dynamisch für beide Anbieter, empfiehlt zuerst die Mittelklasse und vermeidet typische Audio-, Mikrofon- und WebSocket-Bugs in Chrome, Safari, Edge und Firefox.",
       "category": "Agent Skill",
       "tags": [
         "OpenAI Realtime",
-        "Gemini Live",
+        "Google Gemini Live",
+        "Dual-API-Key",
         "WebAudio",
         "Cross-Browser"
       ],
