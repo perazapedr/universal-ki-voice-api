@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Universal KI Voice API — QR Downloads</title>
+    <meta
+      name="description"
+      content="QR-Code scannen und SKILL.md sowie weitere Ressourcen direkt herunterladen."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="header-main">
+          <div class="brand-badge">QR-Download-Hub</div>
+          <h1 id="site-title">Universal KI Voice API — QR Downloads</h1>
+          <p id="site-subtitle" class="subtitle">
+            QR-Code scannen oder Datei direkt herunterladen. Neue Dateien im Ordner
+            <code>files/</code> werden automatisch gelistet.
+          </p>
+        </div>
+        <div class="header-actions">
+          <button id="hub-qr-btn" class="btn btn-secondary" type="button">
+            Seiten-QR anzeigen
+          </button>
+          <a
+            id="repo-link"
+            class="btn btn-ghost"
+            href="https://github.com/perazapedr/universal-ki-voice-api"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub Repo
+          </a>
+        </div>
+      </header>
+
+      <!-- Focused Direct-Download View when opened via ?dl=<id> -->
+      <section id="direct-download-section" class="direct-card hidden" aria-live="polite">
+        <div class="direct-card-header">
+          <div>
+            <span id="direct-badge" class="pill pill-accent">Direkt-Download</span>
+            <h2 id="direct-title">Datei wird vorbereitet…</h2>
+            <p id="direct-path" class="mono-path"></p>
+          </div>
+          <button id="direct-back-btn" class="btn btn-ghost" type="button">
+            Alle Dateien anzeigen
+          </button>
+        </div>
+        <p id="direct-description" class="direct-desc"></p>
+        <p id="direct-status" class="direct-status"></p>
+        <div class="direct-actions">
+          <button id="direct-download-btn" class="btn btn-primary btn-lg" type="button">
+            Jetzt herunterladen
+          </button>
+          <button id="direct-copy-btn" class="btn btn-secondary hidden" type="button">
+            Inhalt kopieren
+          </button>
+          <button id="direct-preview-btn" class="btn btn-secondary hidden" type="button">
+            Vorschau ansehen
+          </button>
+          <a
+            id="direct-raw-link"
+            class="btn btn-ghost"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Rohdatei öffnen
+          </a>
+        </div>
+      </section>
+
+      <!-- Filter & Search Controls -->
+      <section id="toolbar" class="toolbar hidden" aria-label="Suche und Filter">
+        <div class="search-wrap">
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Nach Datei, Skill, Tag oder Ordner suchen…"
+            autocomplete="off"
+          />
+        </div>
+        <div id="category-filters" class="filter-pills"></div>
+      </section>
+
+      <!-- Resource Cards -->
+      <main>
+        <div id="status-message" class="status-box hidden"></div>
+        <section id="cards-grid" class="cards-grid" aria-label="Verfügbare Downloads"></section>
+      </main>
+
+      <footer class="site-footer">
+        <p>
+          Tipp: Lege einfach weitere Dateien oder Unterordner in <code>files/</code> ab und pushe
+          sie ins Repository — GitHub Actions aktualisiert diese Seite automatisch.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Fullscreen / Beamer QR Modal -->
+    <div id="qr-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+      <div class="modal-backdrop" data-close-modal="qr-modal"></div>
+      <div class="modal-content modal-qr">
+        <div class="modal-header">
+          <div>
+            <span id="qr-modal-mode" class="pill pill-accent">QR-Code</span>
+            <h2 id="qr-modal-title">QR-Code</h2>
+          </div>
+          <button class="icon-btn" type="button" data-close-modal="qr-modal" aria-label="Schließen">
+            ✕
+          </button>
+        </div>
+        <div class="qr-stage-large" id="qr-modal-canvas"></div>
+        <p id="qr-modal-url" class="mono-url"></p>
+        <div class="modal-actions">
+          <button id="qr-modal-copy-url" class="btn btn-secondary" type="button">
+            Link kopieren
+          </button>
+          <button id="qr-modal-download-svg" class="btn btn-primary" type="button">
+            QR als SVG speichern
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- File Preview Modal -->
+    <div id="preview-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title">
+      <div class="modal-backdrop" data-close-modal="preview-modal"></div>
+      <div class="modal-content modal-preview">
+        <div class="modal-header">
+          <div>
+            <span id="preview-modal-path" class="mono-path"></span>
+            <h2 id="preview-modal-title">Dateivorschau</h2>
+          </div>
+          <div class="modal-header-actions">
+            <button id="preview-copy-btn" class="btn btn-secondary btn-sm" type="button">
+              Kopieren
+            </button>
+            <button id="preview-download-btn" class="btn btn-primary btn-sm" type="button">
+              Herunterladen
+            </button>
+            <button class="icon-btn" type="button" data-close-modal="preview-modal" aria-label="Schließen">
+              ✕
+            </button>
+          </div>
+        </div>
+        <pre id="preview-content" class="preview-code">Lade…</pre>
+      </div>
+    </div>
+
+    <script src="vendor/qrcode.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
