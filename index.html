@@ -3,37 +3,50 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Universal KI Voice API — QR Downloads</title>
+    <title>Universal KI Voice API — Universität Siegen</title>
     <meta
       name="description"
-      content="QR-Code scannen und SKILL.md sowie weitere Ressourcen direkt herunterladen."
+      content="QR-Code scannen oder Datei direkt am Computer herunterladen — Universität Siegen."
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <div class="uni-top-bar" aria-hidden="true"></div>
+
     <div class="page-shell">
       <header class="site-header">
-        <div class="header-main">
-          <div class="brand-badge">QR-Download-Hub</div>
-          <h1 id="site-title">Universal KI Voice API — QR Downloads</h1>
+        <div class="header-top-row">
+          <div class="header-main">
+            <span class="eyebrow">QR-Download-Hub</span>
+            <h1 id="site-title">Universal KI Voice API — QR Downloads</h1>
+          </div>
+          <div class="uni-brand" aria-label="Universität Siegen">
+            <span class="uni-wordmark">
+              <span class="uni-wordmark-bar" aria-hidden="true"></span>
+              Universität Siegen
+            </span>
+          </div>
+        </div>
+
+        <div class="header-bottom-row">
           <p id="site-subtitle" class="subtitle">
             Am Computer direkt per Button herunterladen oder mit dem Smartphone den QR-Code
             scannen. Neue Dateien im Ordner <code>files/</code> werden automatisch gelistet.
           </p>
-        </div>
-        <div class="header-actions">
-          <button id="hub-qr-btn" class="btn btn-secondary" type="button">
-            Seiten-QR anzeigen
-          </button>
-          <a
-            id="repo-link"
-            class="btn btn-ghost"
-            href="https://github.com/perazapedr/universal-ki-voice-api"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub Repo
-          </a>
+          <div class="header-actions">
+            <button id="hub-qr-btn" class="btn btn-secondary" type="button">
+              Seiten-QR anzeigen
+            </button>
+            <a
+              id="repo-link"
+              class="btn btn-ghost"
+              href="https://github.com/perazapedr/universal-ki-voice-api"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub Repo
+            </a>
+          </div>
         </div>
       </header>
 
@@ -93,10 +106,11 @@
       </main>
 
       <footer class="site-footer">
-        <p>
-          Tipp: Lege einfach weitere Dateien oder Unterordner in <code>files/</code> ab und pushe
-          sie ins Repository — GitHub Actions aktualisiert diese Seite automatisch.
-        </p>
+        <span class="footer-brand">Universität Siegen · QR-Download-Hub</span>
+        <span class="footer-tip">
+          Tipp: Weitere Dateien einfach in <code>files/</code> ablegen und pushen — GitHub Actions
+          aktualisiert die Seite automatisch.
+        </span>
       </footer>
     </div>
 

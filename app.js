@@ -297,6 +297,7 @@
 
     // Left info column
     const infoCol = document.createElement('div');
+    infoCol.className = 'card-info';
 
     const metaRow = document.createElement('div');
     metaRow.className = 'card-meta-row';
